@@ -18,6 +18,25 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Rohan Vimal", "url": "https://rohanvimal.com/", "description": "I work on rocket engines, help companies with hard decisions, and build tools for the boring bits.", "jobTitle": ["Founder and Proprietor, Triple Point", "Vice President of Technology, Abyom SpaceTech"], "image": "https://rohanvimal.com/preview.jpg", "sameAs": ["https://www.linkedin.com/in/rohan-vimal", "https://github.com/r08v"]}</script>
+<!--
+Hanken Grotesk: Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk).
+SIL Open Font License 1.1, https://openfontlicense.org
+
+The hash function in the smoke is from "Hash without Sine" by Dave Hoskins, https://www.shadertoy.com/view/4djSRW.
+MIT License, Copyright (c) 2014 David Hoskins.
+GitHub's mark is from Octicons, https://github.com/primer/octicons. MIT License, Copyright (c) GitHub Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"),
+to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+IN THE SOFTWARE.
+
+LinkedIn's logo is from Simple Icons and Gmail's from gilbarbara/logos, both CC0 1.0. All logos belong to their owners.
+-->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <link rel="preload" as="image" href="name.webp" fetchpriority="high">
@@ -185,8 +204,12 @@ p+p{margin-top:12px}
 .doors li:nth-child(n+3) a{min-height:0}
 .doors span{display:block;max-width:10.6em;margin:0 auto;text-wrap:balance}
 .doors p{color:var(--ink);font-size:clamp(13px,15*var(--u),17px)}
-.foot{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:44px var(--gutter) 0;max-width:640px;margin:0 auto;font-size:15px;color:#c4c4c4}
+.foot{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 28px;padding:44px var(--gutter) 0;max-width:640px;margin:0 auto;font-size:15px;color:#c4c4c4}
 .foot button{padding:8px 0}
+.foot>span,.foot>p{flex:1 0 100%}
+.thanks{color:#a6a6a6;line-height:1.5}
+.js .thanks:not(.open),html:not(.js) #credits{display:none}
+.thanks a{color:inherit;white-space:nowrap;text-decoration-color:#ffffff66;text-underline-offset:.24em}
 
 /* the menu. It leaves while you read on, and comes back when you scroll up */
 .dock{position:fixed;z-index:5;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translate(-50%,0);display:flex;padding:4px;border-radius:99px;background:linear-gradient(#3a3a3af5,#141414f5);box-shadow:inset 0 1px 0 #ffffff80,inset 0 -1px 0 #ffffff2e,inset 0 0 0 1px #ffffff1f,0 4px 16px #0007;transition:transform .32s cubic-bezier(.3,.7,.2,1),visibility 0s}
@@ -418,7 +441,9 @@ html:not(.js) .dock{position:absolute}
       <li><a href="https://github.com/r08v"><span class="aside">GitHub. </span><span>Code, commits and the odd typo.</span></a></li>
       <li><a href="mailto:rohan08.v@gmail.com"><span class="aside">Gmail. </span><span>For everything else, rocket talk included.</span></a><p>rohan08.v@gmail.com</p></li>
     </ul></div>
-  <div class="foot"><span><span>© 2026 Rohan Vimal.</span> <span>Views are mine.</span> <span>Nothing confidential here.</span></span><button type="button" id="still">Hold the glass still</button></div>
+  <div class="foot"><span><span>© 2026 Rohan Vimal.</span> <span>Views are mine.</span> <span>Nothing confidential here.</span></span><button type="button" id="still">Hold the glass still</button>
+    <button type="button" id="credits" aria-expanded="false" aria-controls="thanks">Credits</button>
+    <p class="thanks" id="thanks">Thanks to <a href="https://github.com/marcologous">Alfredo Marco Pradil</a> for the typeface, Hanken Grotesk, to <a href="https://www.shadertoy.com/view/4djSRW">Dave Hoskins</a> for the maths in the smoke, and to <a href="https://github.com/gilbarbara">Gil Barbara</a> and <a href="https://github.com/simple-icons">Simple Icons</a> for the logos, which belong to their owners.</p></div>
 </section>
 </main>
 
@@ -892,6 +917,9 @@ function tick(now){ const dt = then ? Math.min(.05, (now - then) / 1000) : 1 / 6
   mark(); addEventListener('resize', mark);
   addEventListener('scroll', () => { mark(); const now = scrollY; if (now < 60) to(tight.matches); else if (now + innerHeight > root.scrollHeight - 30) to(false); else if (Math.abs(now - y) > 8) to(now > y); else return; y = now; }, {passive: true});
   if (tight.matches && y < 60) to(true); }   /* on the smallest phones the first screen belongs to the name */
+
+/* the thanks open under the last line, and the page goes along so that they are seen */
+{ const ask = $('#credits'), text = $('#thanks'); ask.addEventListener('click', () => { const open = text.classList.toggle('open'); ask.setAttribute('aria-expanded', open); if (open) scrollTo({top: root.scrollHeight, behavior: moving ? 'smooth' : 'instant'}); }); }
 
 { const hold = $('#still'), say = () => { hold.textContent = moving ? 'Hold the glass still' : 'Let the glass move'; root.classList.toggle('hold', !moving); }; say();
   hold.addEventListener('click', () => { moving = !moving; say(); films.forEach(turn); again(); }); }
